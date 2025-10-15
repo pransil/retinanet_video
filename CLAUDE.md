@@ -49,7 +49,7 @@ Required packages:
    - Displays annotated frame with OpenCV
 
 **Key implementation details:**
-- Frame preprocessing: Converts from OpenCV BGR NumPy array to PyTorch tensor, then reshapes to `(1, 3, height, width)` for batch processing
+- Frame preprocessing: Converts from OpenCV BGR NumPy array to PyTorch tensor, then reshapes to `(1, 3, height, width)` to add the batch dimension required by PyTorch models (the "1" means a batch of one image)
 - Result processing: Each result dict contains `scores`, `labels`, and `boxes`. The code selects the highest-scoring detection via softmax argmax
 - Bounding box format: Boxes are in `[x, y, w, h]` format, converted to `(top_left, bottom_right)` coordinates for OpenCV rectangle drawing
 - Class names: Retrieved from model weights metadata at `RetinaNet_ResNet50_FPN_V2_Weights.DEFAULT.meta["categories"]`
