@@ -17,3 +17,7 @@ __pycache__/
 # Test files
 test_*.py
 
+# Exported model files (large)
+*.pt
+export_model.py
+
